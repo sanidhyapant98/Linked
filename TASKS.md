@@ -8,11 +8,11 @@
 - [x] Configure `.env.example` files for backend and frontend
 
 ## Phase 2: Database & Prisma Models
-- [ ] Define `User` model (id, email, password, createdAt)
-- [ ] Define `Link` model (id, originalUrl, shortCode, clicks, userId, createdAt, updatedAt)
-- [ ] Define `ClickStat` model (id, linkId, clickedAt, date) OR store daily counts
-- [ ] Run `prisma migrate dev` and generate Prisma client
-- [ ] Seed optional test data
+- [x] Define `User` model (id, email, password, createdAt)
+- [x] Define `Link` model (id, originalUrl, shortCode, clicks, userId, createdAt, updatedAt)
+- [x] Define `ClickStat` model (id, linkId, clickedAt, date) OR store daily counts
+- [x] Run `prisma migrate dev` and generate Prisma client
+- [x] Seed optional test data
 
 ## Phase 3: Backend APIs (Express)
 - [ ] Auth: `POST /auth/register`

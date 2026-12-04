@@ -1,4 +1,3 @@
-// Dockerfile for backend (local dev)
 FROM node:20-alpine
 
 WORKDIR /app
