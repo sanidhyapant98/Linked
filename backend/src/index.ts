@@ -8,6 +8,7 @@ dotenv.config();
 
 import { errorHandler } from "./middleware/errorHandler";
 import apiRouter from "./routes";
+import { redirectLink } from "./controllers/linkController";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -23,6 +24,8 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/api", apiRouter);
+
+app.get("/:shortCode", redirectLink);
 
 app.use(errorHandler);
 

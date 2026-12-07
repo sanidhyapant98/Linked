@@ -15,15 +15,15 @@
 - [x] Seed optional test data
 
 ## Phase 3: Backend APIs (Express)
-- [ ] Auth: `POST /auth/register`
-- [ ] Auth: `POST /auth/login`
-- [ ] Auth middleware (JWT verification)
-- [ ] Links: `POST /links` (create short link)
-- [ ] Links: `GET /links` (user's ledger/history)
-- [ ] Links: `GET /links/:shortCode/stats` (click stats per day)
-- [ ] Links: `PUT /links/:id` (modify destination URL)
-- [ ] Redirect: `GET /:shortCode` (redirect + increment click stat)
-- [ ] Error handling middleware
+- [x] Auth: `POST /auth/register`
+- [x] Auth: `POST /auth/login`
+- [x] Auth middleware (JWT verification)
+- [x] Links: `POST /links` (create short link)
+- [x] Links: `GET /links` (user's ledger/history)
+- [x] Links: `GET /links/:shortCode/stats` (click stats per day)
+- [x] Links: `PUT /links/:id` (modify destination URL)
+- [x] Redirect: `GET /:shortCode` (redirect + increment click stat)
+- [x] Error handling middleware
 
 ## Phase 4: Frontend (React)
 - [ ] Login page (`/login`)
