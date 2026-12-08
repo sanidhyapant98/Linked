@@ -1,35 +1,15 @@
 services:
-  db:
-    image: postgres:16-alpine
-    container_name: linked-db
-    environment:
-      POSTGRES_USER: linked
-      POSTGRES_PASSWORD: linkedpassword
-      POSTGRES_DB: linked
-    ports:
-      - "5432:5432"
-    volumes:
-      - linked_db_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U linked -d linked"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
 
   backend:
     build: ./backend
     container_name: linked-backend
-    depends_on:
-      db:
-        condition: service_healthy
     ports:
-      - "5001:5000"
+      - "4000:4000"
     environment:
-      - PORT=5000
-      - NODE_ENV=development
-      - DATABASE_URL=postgresql://linked:linkedpassword@db:5432/linked?schema=public
-      - JWT_SECRET=change-me-in-production
-      - JWT_EXPIRES_IN=7d
+      - PORT=4000
+      - DATABASE_URL=postgresql://postgres:postgres@host.docker.internal:5432/linked?schema=public
+      - JWT_SECRET=123456
+      - JWT_EXPIRES_IN=100d
     env_file:
       - ./backend/.env
     volumes:
@@ -52,6 +32,3 @@ services:
       - ./frontend:/app
       - /app/node_modules
     command: npm run dev
-
-volumes:
-  linked_db_data:

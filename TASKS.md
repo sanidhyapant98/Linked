@@ -12,7 +12,6 @@
 - [x] Define `Link` model (id, originalUrl, shortCode, clicks, userId, createdAt, updatedAt)
 - [x] Define `ClickStat` model (id, linkId, clickedAt, date) OR store daily counts
 - [x] Run `prisma migrate dev` and generate Prisma client
-- [x] Seed optional test data
 
 ## Phase 3: Backend APIs (Express)
 - [x] Auth: `POST /auth/register`
@@ -26,14 +25,14 @@
 - [x] Error handling middleware
 
 ## Phase 4: Frontend (React)
-- [ ] Login page (`/login`)
-- [ ] Register page (`/register`)
-- [ ] Dashboard / Ledger page (`/dashboard`) — list links + stats
-- [ ] Link shortening form
-- [ ] Modify link modal/form
-- [ ] Copy-to-clipboard button
-- [ ] Protected route wrapper (redirect to login if unauthenticated)
-- [ ] API service layer (axios/fetch with base URL)
+- [x] Login page (`/login`)
+- [x] Register page (`/register`)
+- [x] Dashboard / Ledger page (`/dashboard`) — list links + stats
+- [x] Link shortening form
+- [x] Modify link modal/form
+- [x] Copy-to-clipboard button
+- [x] Protected route wrapper (redirect to login if unauthenticated)
+- [x] API service layer (axios/fetch with base URL)
 
 ## Phase 5: Integration & Local Testing
 - [ ] Connect frontend to backend API

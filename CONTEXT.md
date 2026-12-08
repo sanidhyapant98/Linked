@@ -18,7 +18,7 @@
 | ORM | Prisma ORM |
 | Backend | ExpressJS (Node.js) |
 | Frontend | ReactJS |
-| Containerization | Docker (local dev) |
+| Containerization | Docker for app services (optional) |
 | CI/CD | GitHub Actions (planned) |
 | Image Registry | Amazon ECR (planned) |
 | Deployment | Amazon EC2 + Amazon RDS (planned) |
@@ -26,16 +26,15 @@
 ## Current State
 - Backend directory: `backend/` (empty — to be scaffolded)
 - Frontend directory: `frontend/` (empty — to be scaffolded)
-- Running locally via Docker Compose with PostgresDB
+- PostgreSQL runs locally on the host; the backend can run locally or in Docker Compose
 - Prisma schema to be defined under `backend/prisma/`
 
-## Planned Architecture (Local Docker)
+## Local Development Architecture
 ```
-┌─────────────┐      ┌──────────────┐      ┌─────────────┐
-│ React Front │<---->│ Express API  │<---->│ PostgreSQL  │
-│ (port 3000) │      │ (port 5000)  │      │ (port 5432) │
-└─────────────┘      └──────────────┘      └─────────────┘
+React Front (3000) <----> Express API (5000) <----> Local PostgreSQL (5432)
 ```
+
+When running the backend directly on the host, set `DATABASE_URL` in `backend/.env` to use `localhost`. When running it through Docker Compose, the backend connects to the host database through `host.docker.internal`.
 
 ## Future Deployment Roadmap
 1. Dockerize backend and frontend (multi-stage builds).
